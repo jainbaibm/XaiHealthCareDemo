@@ -1,0 +1,51 @@
+{# D:\PHD_NIT\XAI_HEALTHCARE_DATASET\app\templates\report.html #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Explanation report {{ d.patient_id }}</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #16201f; max-width: 860px; margin: 2rem auto; padding: 0 1.2rem; line-height: 1.45; }
+  h1, h2 { color: #0b4f4a; font-weight: 600; } h1 { font-size: 1.6rem; margin-bottom: .2rem; } h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+  .disclaimer { border: 1.5px solid #b7791f; background: #fdf3e1; color: #6b4500; padding: .6rem .9rem; border-radius: 6px; font-weight: 600; }
+  .meta { color: #55625f; font-size: .9rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; } th, td { padding: .35rem .5rem; border-bottom: 1px solid #dfe7e5; text-align: left; }
+  th { color: #55625f; font-size: .78rem; text-transform: uppercase; } td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .big { font-size: 2.4rem; font-weight: 600; color: #16201f; } .pill { display: inline-block; padding: .15rem .6rem; border-radius: 999px; font-weight: 600; }
+  .higher { background: #fbe9e9; color: #8f1f20; } .lower { background: #e6effa; color: #17406f; }
+  .summary p { margin: .45rem 0; } footer { margin-top: 2rem; color: #55625f; font-size: .8rem; border-top: 1px solid #dfe7e5; padding-top: .6rem; }
+  @media print { body { margin: 0; } }
+</style>
+</head>
+<body>
+<h1>{{ d.title }}</h1>
+<div class="meta">Explanation report · synthetic patient {{ d.patient_id }} · prediction {{ d.prediction.prediction_id }} · generated {{ d.generated_at }}</div>
+<p class="disclaimer">{{ d.disclaimer }}</p>
+
+<h2>Result</h2>
+<p><span class="big">{{ "%.0f"|format(d.prediction.probability * 100) }}%</span> model-estimated probability of {{ positive_label }} ·
+  <span class="pill {{ 'higher' if d.prediction.predicted_class else 'lower' }}">{{ d.prediction.predicted_label }}</span></p>
+<p class="meta">Model: {{ d.model.name }} (id {{ d.model.model_id }}) · decision threshold {{ "%.0f"|format(d.prediction.threshold * 100) }}% ·
+  estimates at or above the threshold are labelled higher risk.</p>
+
+<h2>Inputs</h2>
+<table><thead><tr><th>Measurement</th><th class="num">Entered</th><th class="num">Used by the model</th><th>Unit</th></tr></thead><tbody>
+{% for i in d.inputs %}<tr><td>{{ i.feature }}</td><td class="num">{{ "—" if i.value is none else i.value }}</td>
+<td class="num">{{ "%g"|format(i.used) }}{% if i.value is none %} (imputed){% endif %}</td><td>{{ i.unit }}</td></tr>{% endfor %}
+</tbody></table>
+
+<h2>Why this estimate (SHAP)</h2>
+{{ svg|safe }}
+<table><thead><tr><th>Rank</th><th>Measurement</th><th class="num">Contribution</th>{% if d.lime %}<th class="num">LIME (comparison)</th>{% endif %}</tr></thead><tbody>
+{% for c in d.explanation.contributions %}<tr><td>{{ c.rank }}</td><td>{{ c.feature }}</td><td class="num">{{ "%+.1f"|format(c.attribution * 100) }} pp</td>
+{% if d.lime %}<td class="num">{{ "%+.1f"|format(lime_map[c.feature] * 100) }} pp</td>{% endif %}</tr>{% endfor %}
+</tbody></table>
+<p class="meta">{{ d.explanation.explainer }}, probability scale. Average model output (base value) {{ "%.1f"|format(d.explanation.base_value * 100) }}%;
+ additivity gap {{ "%.1e"|format(d.explanation.additivity_gap) }}. pp = percentage points.</p>
+
+<h2>In plain language</h2>
+<div class="summary">{% for p in d.summary %}<p>{{ p }}</p>{% endfor %}</div>
+
+<footer>{{ d.disclaimer }} SHAP values describe how the model uses its inputs; they are not causes. Patient identifiers are synthetic.</footer>
+</body>
+</html>

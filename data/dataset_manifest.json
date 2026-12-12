@@ -1,0 +1,8 @@
+{
+  "file": "pima_diabetes.csv",
+  "source": "https://openml.org/data/v1/download/37/diabetes.arff",
+  "openml_md5": "3cbaa3e54586aa88cf6aacb4033e4470",
+  "sha256": "123ce738f394095a201da0f65c5e174cdcb19cdf5ec1535aee65e2b0e1e2aae2",
+  "rows": 768,
+  "downloaded_utc": "2026-12-12T12:41:01+00:00"
+}

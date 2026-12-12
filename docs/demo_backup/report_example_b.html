@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Explanation report DEMO-B</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #16201f; max-width: 860px; margin: 2rem auto; padding: 0 1.2rem; line-height: 1.45; }
+  h1, h2 { color: #0b4f4a; font-weight: 600; } h1 { font-size: 1.6rem; margin-bottom: .2rem; } h2 { font-size: 1.15rem; margin-top: 1.6rem; }
+  .disclaimer { border: 1.5px solid #b7791f; background: #fdf3e1; color: #6b4500; padding: .6rem .9rem; border-radius: 6px; font-weight: 600; }
+  .meta { color: #55625f; font-size: .9rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; } th, td { padding: .35rem .5rem; border-bottom: 1px solid #dfe7e5; text-align: left; }
+  th { color: #55625f; font-size: .78rem; text-transform: uppercase; } td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .big { font-size: 2.4rem; font-weight: 600; color: #16201f; } .pill { display: inline-block; padding: .15rem .6rem; border-radius: 999px; font-weight: 600; }
+  .higher { background: #fbe9e9; color: #8f1f20; } .lower { background: #e6effa; color: #17406f; }
+  .summary p { margin: .45rem 0; } footer { margin-top: 2rem; color: #55625f; font-size: .8rem; border-top: 1px solid #dfe7e5; padding-top: .6rem; }
+  @media print { body { margin: 0; } }
+</style>
+</head>
+<body>
+<h1>Explainable AI for Diabetes Risk Prediction</h1>
+<div class="meta">Explanation report · synthetic patient DEMO-B · prediction 98697096-9f5a-4f3c-b918-cec7f659bc9a · generated 2026-12-12T16:11:56+00:00</div>
+<p class="disclaimer">Research demonstration only. This is not a diagnostic tool and must not be used for medical decisions. Explanations describe how the model uses its inputs, not medical causes.</p>
+
+<h2>Result</h2>
+<p><span class="big">5%</span> model-estimated probability of diabetes within 5 years ·
+  <span class="pill lower">Lower model-estimated risk</span></p>
+<p class="meta">Model: SVM (RBF, Platt-calibrated) (id 3efc0ac9-8abc-47c0-9165-2f6dc25a7d65) · decision threshold 15% ·
+  estimates at or above the threshold are labelled higher risk.</p>
+
+<h2>Inputs</h2>
+<table><thead><tr><th>Measurement</th><th class="num">Entered</th><th class="num">Used by the model</th><th>Unit</th></tr></thead><tbody>
+<tr><td>Pregnancies</td><td class="num">1</td>
+<td class="num">1</td><td>count</td></tr><tr><td>Glucose</td><td class="num">92</td>
+<td class="num">92</td><td>mg/dL</td></tr><tr><td>BloodPressure</td><td class="num">68</td>
+<td class="num">68</td><td>mm Hg</td></tr><tr><td>SkinThickness</td><td class="num">22</td>
+<td class="num">22</td><td>mm</td></tr><tr><td>Insulin</td><td class="num">70</td>
+<td class="num">70</td><td>µU/mL</td></tr><tr><td>BMI</td><td class="num">23.5</td>
+<td class="num">23.5</td><td>kg/m²</td></tr><tr><td>DiabetesPedigreeFunction</td><td class="num">0.25</td>
+<td class="num">0.25</td><td>score</td></tr><tr><td>Age</td><td class="num">26</td>
+<td class="num">26</td><td>years</td></tr>
+</tbody></table>
+
+<h2>Why this estimate (SHAP)</h2>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 760 238" role="img" aria-label="SHAP contributions; the table lists the same values" font-family="Segoe UI, Arial" font-size="12"><text x="182" y="25" text-anchor="end" fill="#1b1f27">Glucose</text><rect x="190.0" y="13" width="250.0" height="16" rx="3" fill="#2370cd"/><text x="184.0" y="25" text-anchor="end" fill="#1b1f27">-16.8 pp</text><text x="182" y="51" text-anchor="end" fill="#1b1f27">BMI</text><rect x="318.4" y="39" width="121.6" height="16" rx="3" fill="#2370cd"/><text x="312.4" y="51" text-anchor="end" fill="#1b1f27">-8.2 pp</text><text x="182" y="77" text-anchor="end" fill="#1b1f27">Age</text><rect x="366.0" y="65" width="74.0" height="16" rx="3" fill="#2370cd"/><text x="360.0" y="77" text-anchor="end" fill="#1b1f27">-5.0 pp</text><text x="182" y="103" text-anchor="end" fill="#1b1f27">DiabetesPedigreeFunction</text><rect x="395.9" y="91" width="44.1" height="16" rx="3" fill="#2370cd"/><text x="389.9" y="103" text-anchor="end" fill="#1b1f27">-3.0 pp</text><text x="182" y="129" text-anchor="end" fill="#1b1f27">Pregnancies</text><rect x="440.0" y="117" width="12.8" height="16" rx="3" fill="#dc3c3d"/><text x="458.8" y="129" text-anchor="start" fill="#1b1f27">+0.9 pp</text><text x="182" y="155" text-anchor="end" fill="#1b1f27">SkinThickness</text><rect x="433.7" y="143" width="6.3" height="16" rx="3" fill="#2370cd"/><text x="427.7" y="155" text-anchor="end" fill="#1b1f27">-0.4 pp</text><text x="182" y="181" text-anchor="end" fill="#1b1f27">Insulin</text><rect x="437.4" y="169" width="2.6" height="16" rx="3" fill="#2370cd"/><text x="431.4" y="181" text-anchor="end" fill="#1b1f27">-0.2 pp</text><text x="182" y="207" text-anchor="end" fill="#1b1f27">BloodPressure</text><rect x="440.0" y="195" width="1.5" height="16" rx="3" fill="#dc3c3d"/><text x="447.5" y="207" text-anchor="start" fill="#1b1f27">+0.1 pp</text><line x1="440.0" y1="4" x2="440.0" y2="218" stroke="#5a6170" stroke-width="1"/><text x="440.0" y="234" text-anchor="middle" fill="#5a6170">← lowers estimate · raises estimate →</text></svg>
+<table><thead><tr><th>Rank</th><th>Measurement</th><th class="num">Contribution</th><th class="num">LIME (comparison)</th></tr></thead><tbody>
+<tr><td>1</td><td>Glucose</td><td class="num">-16.8 pp</td>
+<td class="num">-15.7 pp</td></tr><tr><td>2</td><td>BMI</td><td class="num">-8.2 pp</td>
+<td class="num">-10.8 pp</td></tr><tr><td>3</td><td>Age</td><td class="num">-5.0 pp</td>
+<td class="num">-4.9 pp</td></tr><tr><td>4</td><td>DiabetesPedigreeFunction</td><td class="num">-3.0 pp</td>
+<td class="num">-4.6 pp</td></tr><tr><td>5</td><td>Pregnancies</td><td class="num">+0.9 pp</td>
+<td class="num">-1.3 pp</td></tr><tr><td>6</td><td>SkinThickness</td><td class="num">-0.4 pp</td>
+<td class="num">-1.2 pp</td></tr><tr><td>7</td><td>Insulin</td><td class="num">-0.2 pp</td>
+<td class="num">-0.8 pp</td></tr><tr><td>8</td><td>BloodPressure</td><td class="num">+0.1 pp</td>
+<td class="num">-0.5 pp</td></tr>
+</tbody></table>
+<p class="meta">KernelExplainer, probability scale. Average model output (base value) 37.3%;
+ additivity gap 4.9e-17. pp = percentage points.</p>
+
+<h2>In plain language</h2>
+<div class="summary"><p>The SVM (RBF, Platt-calibrated) model estimates a 5% probability of &#34;diabetes within 5 years&#34;. This is below the decision threshold of 15%, so the result is labelled &#34;Lower model-estimated risk&#34;.</p><p>Starting from the average model output of 37% for the reference (training) population, the patient&#39;s values move the estimate as follows. Largest upward contributions: Pregnancies = 1 raised it by 0.9 percentage points; BloodPressure = 68 mm Hg raised it by 0.1 percentage points. Largest downward contributions: Glucose = 92 mg/dL lowered it by 16.8 percentage points; BMI = 23.5 kg/m² lowered it by 8.2 percentage points; Age = 26 years lowered it by 5.0 percentage points. All 8 contributions add up exactly to the final 5% (additivity gap 4.9e-17).</p><p>How to read this: each bar shows how much one input moved this model&#39;s estimate for this patient, compared with the average patient in the training data. Longer bars mattered more to the model.</p><p>Limitations: this shows how the model uses its inputs. It does not show that any feature causes diabetes, and changing a value in real life would not necessarily change a person&#39;s risk. The model was trained on 768 women of Pima Indian heritage aged 21 or over; it does not generalise to other populations. Research demonstration only. This is not a diagnostic tool and must not be used for medical decisions. Explanations describe how the model uses its inputs, not medical causes.</p></div>
+
+<footer>Research demonstration only. This is not a diagnostic tool and must not be used for medical decisions. Explanations describe how the model uses its inputs, not medical causes. SHAP values describe how the model uses its inputs; they are not causes. Patient identifiers are synthetic.</footer>
+</body>
+</html>

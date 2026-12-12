@@ -1,0 +1,82 @@
+# D:\PHD_NIT\XAI_HEALTHCARE_DATASET\config.yaml
+# Every experimental parameter lives here so that each run is reproducible and documented.
+# Secrets and machine-specific values go in .env (see .env.example), not in this file.
+
+project:
+  title: "Explainable AI for Diabetes Risk Prediction"
+  disclaimer: >-
+    Research demonstration only. This is not a diagnostic tool and must not be used for
+    medical decisions. Explanations describe how the model uses its inputs, not medical causes.
+
+paths:
+  data_dir: data
+  models_dir: models
+  outputs_dir: outputs
+  logs_dir: logs
+  workbook: data/xai_store.xlsx
+
+data:
+  dataset_file: pima_diabetes.csv
+  source_url: "https://www.openml.org/api/v1/json/data/37"
+  target: Outcome
+  positive_label: "Diabetes within 5 years"
+  negative_label: "No diabetes within 5 years"
+  # Zeros in these columns are physiologically impossible and are treated as missing values.
+  zero_as_missing: [Glucose, BloodPressure, SkinThickness, Insulin, BMI]
+  # Plausible input ranges (inclusive), enforced by the API and the browser form.
+  # Every non-missing value in the dataset lies inside these ranges.
+  features:
+    Pregnancies:              {unit: "count",      min: 0,    max: 20,  description: "Number of times pregnant"}
+    Glucose:                  {unit: "mg/dL",      min: 40,   max: 400, description: "2-hour plasma glucose in an oral glucose tolerance test"}
+    BloodPressure:            {unit: "mm Hg",      min: 20,   max: 150, description: "Diastolic blood pressure"}
+    SkinThickness:            {unit: "mm",         min: 5,    max: 100, description: "Triceps skinfold thickness"}
+    Insulin:                  {unit: "µU/mL",      min: 10,   max: 900, description: "2-hour serum insulin"}
+    BMI:                      {unit: "kg/m²",      min: 10,   max: 80,  description: "Body mass index"}
+    DiabetesPedigreeFunction: {unit: "score",      min: 0.05, max: 3.0, description: "Family-history score"}
+    Age:                      {unit: "years",      min: 21,   max: 100, description: "Age (the dataset contains women aged 21 or over)"}
+
+experiment:
+  random_seed: 42
+  test_size: 0.2
+  cv_folds: 5
+  cv_repeats: 5
+  impute_strategy: median
+  # class_weight="balanced": no synthetic patients enter the explanation background (unlike SMOTE).
+  class_weight: balanced
+
+# Recall-first model selection on out-of-fold training predictions (never the test set).
+selection:
+  min_recall: 0.80
+  min_precision: 0.50
+  tie_tolerance: 0.01
+
+# Fixed, documented hyper-parameters. They are not tuned: tuning would need nested CV to keep
+# the CV estimates unbiased, which is planned for after the demo.
+models:
+  logistic_regression: {C: 1.0}
+  decision_tree: {max_depth: 4, min_samples_leaf: 10}
+  random_forest: {n_estimators: 300, max_depth: 6, min_samples_leaf: 5}
+  svm: {C: 1.0, gamma: scale}
+
+xai:
+  background_size: 100          # training rows used as the SHAP background for TreeExplainer
+  kernel_background_k: 25       # k-means centres summarising the training data for KernelExplainer
+  kernel_nsamples: 1000         # with 8 features this exceeds the 254 coalitions, so Kernel SHAP is exact
+  # Max |base + sum(SHAP) - model output| (probability scale) before an explanation is refused.
+  # Kernel SHAP (exact enumeration) and TreeSHAP for the decision tree are exact (gap < 1e-7).
+  # Interventional TreeSHAP for the 300-tree random forest shows a numerical gap of up to
+  # 3.8e-3 (0.38 percentage points; measured over all 768 patients, 1.7% above 1e-3), so the
+  # tolerance is 0.005. The gap is reported with every explanation.
+  additivity_tolerance: 0.005
+  permutation_repeats: 20
+  top_k: 3
+  lime_num_samples: 5000        # perturbed samples per LIME explanation
+  lime_kernel_width: null       # null = LIME default (0.75 * sqrt(number of features))
+
+research:                       # explanation-quality experiments (docs: RQ1-RQ3)
+  stability_patients: 30        # test patients used for the stability experiments
+  stability_seeds: 5            # LIME seeds / SHAP background resamples compared pairwise
+  perturbation_scale: 0.05      # input noise SD = 5% of each feature's training SD
+  perturbation_repeats: 10      # noisy copies per patient for the local Lipschitz estimate
+  random_order_repeats: 50      # random feature orders as the deletion-curve baseline
+  alpha: 0.05                   # significance level (Holm-corrected for pairwise tests)

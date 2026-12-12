@@ -1,0 +1,28 @@
+# D:\PHD_NIT\XAI_HEALTHCARE_DATASET\pyproject.toml
+[project]
+name = "xai-diabetes"
+version = "0.1.0"
+description = "Explainable AI for Diabetes Risk Prediction - PhD research prototype (not a diagnostic tool)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::FutureWarning",
+    "ignore::PendingDeprecationWarning",
+    "ignore::UserWarning",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.File"]

@@ -1,0 +1,20 @@
+# D:\PHD_NIT\XAI_HEALTHCARE_DATASET\.gitignore
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+
+# Data, models and outputs stay on this laptop only (the workbook is unencrypted).
+data/*.xlsx
+data/backups/
+data/uploads/
+data/initial_credentials.txt
+models/
+outputs/
+logs/
+~$*.xlsx
+
+# Personal tool settings
+.claude/settings.local.json
