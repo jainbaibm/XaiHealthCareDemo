@@ -13,6 +13,8 @@ A PhD research prototype (CS, NIT Trichy). It estimates the probability of a dia
 Everything runs **offline on one Windows laptop (CPU, 8 GB RAM)** using public data and free, open-source tools only.
 
 ---
+<img width="892" height="434" alt="image" src="https://github.com/user-attachments/assets/6ce02e42-727c-4451-9b1e-9a3d45e77351" />
+
 
 ## 1. Demo day: start in one step
 
